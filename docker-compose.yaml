@@ -1,0 +1,14 @@
+services:
+  fair-shuffler:
+    # Built from this checkout: `docker compose up -d --build`.
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${FAIR_SHUFFLER_PORT:-8000}:8000"
+    volumes:
+      # SQLite database + login tokens. Back this volume up.
+      - fair-shuffler-data:/data
+
+volumes:
+  fair-shuffler-data:
